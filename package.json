@@ -1,0 +1,32 @@
+{
+  "name": "midnight-melody",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "start": "vite --host 127.0.0.1 --port 5173 --strictPort --open",
+    "dev": "vite --host 127.0.0.1 --port 5173 --strictPort",
+    "build": "tsc --noEmit && vite build",
+    "check:routes": "node scripts/night-check.mjs",
+    "check:shop": "node scripts/locker-check.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 4173 --strictPort",
+    "phone": "node scripts/phone.mjs",
+    "check": "tsc --noEmit && npm run check:shop && npm run check:routes"
+  },
+  "dependencies": {
+    "@fontsource-variable/outfit": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "three": "0.178.0"
+  },
+  "devDependencies": {
+    "@types/three": "~0.178.0",
+    "qrcode-terminal": "0.12.0",
+    "typescript": "~5.8.3",
+    "vite": "^6.4.1"
+  },
+  "description": "霓虹夜跑 · Midnight Melody — 香港夜景中的三轨 3D 跑酷游戏",
+  "license": "PolyForm-Noncommercial-1.0.0",
+  "engines": {
+    "node": ">=22"
+  }
+}

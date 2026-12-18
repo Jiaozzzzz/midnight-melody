@@ -1,0 +1,18 @@
+/* The same two voices as the opening cover, in reverse on the wet street. */
+.logo{container-type:inline-size;position:relative;width:min(42vw,68vh);text-align:center;pointer-events:none}
+.sign-scene,.sign-swivel,.wordmark{display:block;position:relative}
+.sign-swivel{transition:transform .72s var(--hk-ease)}
+.wordmark{font:italic 400 22.8cqw/.96 var(--hk-serif);letter-spacing:-.04em;color:var(--hk-white);text-shadow:0 .08em .32em #1a0d1b70}
+.wordmark>span{display:block}
+.wordmark>span:first-child{padding-right:.65em}
+.wordmark>span+span{padding-left:.85em}
+.imprint{margin-top:clamp(18px,3.8vh,60px);font-size:clamp(12px,.86rem,19px);letter-spacing:.26em;display:flex;align-items:center;gap:1.2em}
+.imprint i{width:2.2em;height:1px;background:#fff5e6b3}
+.sign-leaf{position:absolute;opacity:0;top:46%;left:22%;width:2.2cqw;height:1.5cqw;background:#f6aa99;border-radius:90% 3% 94% 14%}
+.sign-leaf:nth-child(3n){background:#ffdb92}
+.sign-leaf.sign-wish{width:4cqw;height:4cqw;background:#fff6d2;clip-path:polygon(50% 0,61% 37%,100% 50%,61% 63%,50% 100%,39% 63%,0 50%,39% 37%)}
+@media(max-aspect-ratio:1/1){
+  .wordmark{font-size:13.2cqw;line-height:1.14;white-space:nowrap;word-spacing:.055em}
+  .wordmark>span:first-child,.wordmark>span+span{display:inline;padding:0}
+  .imprint{margin-top:1.2vh;font-size:clamp(10px,.74rem,14px);letter-spacing:.2em}
+}

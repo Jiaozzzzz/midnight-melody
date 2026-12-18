@@ -1,0 +1,245 @@
+/* Portrait keeps the centre of the view clear of the character and track. */
+@media(max-aspect-ratio:1/1){
+  html{
+    --edge:clamp(12px,3.66vw,28px);--pad:clamp(12px,2.37vh,30px);
+    --control:clamp(42px,3rem,54px);--hero:50%;
+    font-size:clamp(13px,min(3.82vw,1.85vh),22px)
+  }
+  #ui{--shade:linear-gradient(#0e0b15a8 4%,#0e0b156e 18%,transparent 38%,transparent 62%,#110d19bf 96%)}
+  #ui:is([data-page=look],[data-page=board],[data-page=flight],[data-page=result]){--shade:linear-gradient(#0e0b1563,transparent 22%,transparent 51%,#110e17d1 74%,#110e17e6)}
+  .tools{gap:.44rem}
+  .me{gap:.56rem;padding:3px .84rem 3px 2px;min-height:var(--control)}
+  .me .avatar{width:3.07rem;height:3.07rem}
+  .me>span b{font-size:max(13px,.94rem);letter-spacing:.03em}
+  .me>span b em{font-size:.99em;margin-left:.12em}
+  .me>span strong{font-size:max(12px,.85rem)}
+  .money{min-width:4.32rem;gap:.34em;padding:0 .62rem 0 .48rem;font-size:1.05rem}
+  .money .art{font-size:2.05em}
+  .money .icon{margin-left:0}
+  .start{inset:0;translate:none;display:flex;justify-content:flex-start;padding-top:calc(var(--top) + var(--control) + max(1.12rem,1.85vh))}
+  .start .logo{width:min(82vw,44vh)}
+  #ui{--dock-space:max(5.68rem,10.58vh)}
+  .start .cta{position:absolute;bottom:calc(var(--bottom) + var(--dock-space));margin:0;min-width:12rem;min-height:max(48px,3.32rem)}
+  .dock{width:min(calc(100% - var(--left) - var(--right)),33rem)}
+  .dock button{font-size:clamp(12px,3.4vw,18px);gap:2px;min-height:48px}
+  .dock .art{font-size:min(12.6vw,5.9vh,3.55rem)}
+  .badge{top:-.26em;left:calc(50% + .58em);font-size:max(10px,.8em)}
+  .how{bottom:calc(var(--bottom) + var(--dock-space) + 2px)}
+  :is(.subnav h1,.place strong){font-size:1.1rem}
+  .preview-tools{left:auto;right:var(--right);bottom:40%;translate:none;flex-direction:column}
+  .preview-tools .turn{font-size:12px;flex-direction:column;gap:.24em;padding:.55em .7em;min-height:3.82em}
+  [data-page=flight] .preview-tools{left:50%;width:max-content;right:auto;bottom:34.1%;translate:-50% 0;flex-direction:row}
+  [data-page=flight] .turn{flex-direction:row;gap:.42rem;padding:0 1.13rem;min-height:var(--control)}
+  .turn{gap:.35rem;padding-inline:1rem;font-size:max(13px,.9rem)}
+  .showcase{left:50%;top:auto;bottom:calc(var(--bottom) + 1.04rem);translate:-50% 0;max-width:95vw;width:100%}
+  .showcase h2{font-size:1.77rem}
+  .swatches{margin:1.56rem 0;gap:1.3rem}
+  [data-page=board] .swatches{gap:.84rem}
+  .showcase:has(.borrow){bottom:var(--bottom)}
+  .showcase .borrow{margin:.42rem 0 -.41rem;min-height:40px}
+  .swatches button{width:min(18.3vw,7.9vh,5.1rem)}
+  .swatches .art{font-size:3.82rem}
+  .swatches .icon{width:1.54rem;height:1.54rem;right:2px;bottom:2px}
+  .showcase .cta{font-size:max(15px,1rem);min-width:12rem}
+  .results{width:94%;top:auto;bottom:calc(var(--bottom) + .94rem);translate:-50% 0}
+  .result-emblem{font-size:1.05rem}
+  .results>strong{font-size:min(15.6vw,7.62vh)}
+  .receipt{font-size:1.26rem;margin-top:.8rem}
+  .trip,.rewards{margin-top:.64rem}
+  .rewards{font-size:1rem}
+  .results .cta{font-size:1.05rem;margin-top:1rem}
+  .track{gap:.67rem;padding-right:.96rem}
+  .place span{font-size:max(12px,.89rem)}
+  .board-btn{--orb:max(58px,4.51rem)}
+  /* Keep the flight timer clear of the pickup notice in the centre. */
+  .powers>div{display:grid;grid-template-columns:auto 1.28rem;gap:.2rem .32rem;padding:.24rem .62rem .5rem;border-radius:1.43rem}
+  .powers .art{font-size:1.84rem}
+  .powers b{text-align:center}
+  .powers .rail{grid-area:2/1/3/-1;width:auto;height:3px}
+  .news{top:calc(var(--top) + var(--control) + 1.6rem)}
+  .news section>div{font-size:.94em;padding-inline:.88em}
+  .guide,.punch{bottom:max(10%,calc(var(--bottom) + 6.41rem))}
+  .extra{top:calc(var(--top) + var(--control) + 3.68rem)}
+  .curtain .panel{padding-inline:1.58rem}
+  .panel.help{padding-inline:1.24rem}
+  .panel .text-btn{padding-block:.68rem}
+  .letters b{font-size:min(6.25vw,1.7rem)}
+  .points{padding-inline:.88rem;gap:.7rem}
+  .amount{padding-left:.64rem}
+}
+/* Leave a dedicated strip on either side of the notices. A second power
+   and a long streak can coexist with both a stop name and a pickup. */
+@media(max-aspect-ratio:1/1) and (max-width:680px){
+  .points{flex-direction:column;align-items:flex-end;justify-content:center;gap:.13rem;padding-inline:1.25rem}
+  .points .amount{border:0;padding:0;font-size:max(14px,.96rem)}
+  .points .amount .art{font-size:1.36em}
+  .points .streak{padding-inline:.62em;right:0;letter-spacing:0}
+  .run-bar .place span{letter-spacing:.03em;white-space:nowrap}
+  .news{max-width:calc(100% - var(--left) - var(--right) - 12.37rem)}
+  .news section{max-width:100%}
+  .news section>div{padding-inline:.69em;letter-spacing:.025em;white-space:normal;text-align:center;text-wrap:balance;border-radius:1.3em}
+  .news .district{font-size:max(16px,1.16rem);border-radius:.76rem}
+  .news .district span{letter-spacing:.14em;font-size:max(10px,.68rem)}
+  .news .word{letter-spacing:.07em}
+  .extra{font-size:max(12px,.91rem)}
+  .extra span{padding:.4em .66em;letter-spacing:.02em;text-align:center;border-radius:1.2em}
+  .extra i{display:block}
+  .extra i:before{content:none}
+  .extra .sealed em{display:block;margin-left:0}
+}
+@media(max-aspect-ratio:1/1) and (max-height:730px){
+  .start{padding-top:calc(var(--top) + var(--control) + .84rem)}
+  .start .logo{width:min(75vw,39vh)}
+  .start .imprint{margin-top:.54vh}
+  .showcase{bottom:calc(var(--bottom) + .56rem)}
+  .showcase h2{font-size:1.57rem}
+  .swatches{margin:1.12rem 0}
+  .swatches button{width:min(16.5vw,8.35vh)}
+  .swatches .art{font-size:3.1rem}
+  [data-page=flight] .preview-tools{bottom:35%}
+  .preview-tools{bottom:41%}
+  .results>strong{font-size:3.42rem}
+  .receipt,.rewards{margin-top:.46rem}
+  .results .cta{margin-top:.87rem}
+}
+@media(max-width:375px),(max-aspect-ratio:45/100){
+  .me em{display:none}
+  .money{padding:0 .49rem;min-width:3.89rem}
+  .money .icon{display:none}
+  .track{gap:.5rem;padding-right:.65rem}
+  .track .place{min-width:3.7rem}
+  #score{font-size:17px}
+  .points{gap:.51rem;padding-inline:.62rem}
+  .amount{padding-left:.52rem;font-size:14px}
+  .tools{gap:5px}
+  .settings .segmented button{padding-inline:.75em}
+}
+@media(max-width:350px){
+  [data-page=menu] .me{padding-right:.62rem;gap:.33rem}
+  [data-page=menu] .me .avatar{width:2.79rem;height:2.79rem}
+  [data-page=menu] .me>span strong{gap:.21rem;font-size:12px}
+  [data-page=menu] .tools .money{font-size:13px;gap:.29em}
+  .money b[data-long]{font-size:.91em}
+}
+/* Keep the brass wallet off the brim in 4:3 windows and short landscapes. */
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:8/5),
+      (min-aspect-ratio:1001/1000) and (max-width:880px){
+  [data-page=menu] .tools{flex:1;margin-left:1.65rem}
+  [data-page=menu] .tools .money{margin-right:auto}
+}
+@media(min-aspect-ratio:1001/1000) and (max-aspect-ratio:6/5){
+  html{--hero:25%}
+  .start .logo{width:41vw}
+  .swatches button{width:9vw}
+}
+@media(min-aspect-ratio:1001/1000) and (max-height:580px){
+  html{--pad:3.5vh;--control:max(36px,2.84rem);font-size:clamp(11px,2.86vh,14px)}
+  .start{top:46%}
+  .start .logo{width:min(42vw,61vh)}
+  .start .cta{margin-top:4vh;min-height:40px;font-size:14px;min-width:13rem}
+  .start .imprint{margin-top:2.45vh;font-size:11px}
+  .dock{width:min(51vw,36rem);bottom:max(7px,env(safe-area-inset-bottom))}
+  .dock button{font-size:12px}
+  .dock .art{font-size:min(10.5vh,7vw)}
+  .badge{font-size:10px;left:calc(50% + .26em);top:-.62em}
+  .me .avatar{width:2.89rem;height:2.89rem}
+  .me{padding:3px 1rem 3px 3px;min-height:var(--control)}
+  .me b em{display:none}
+  .swatches{margin:1.3rem 0 1.47rem}
+  .swatches button{width:min(5.1rem,9.8vw)}
+  .showcase .borrow{margin:.48rem auto 0;min-height:34px}
+  .swatches .art{font-size:3.8rem}
+  .showcase h2{font-size:2rem}
+  .showcase{top:53%}
+  .showcase .cta,.results .cta{min-height:40px}
+  .preview-tools{bottom:max(2.2%,env(safe-area-inset-bottom));left:68%}
+  .turn{padding:0 .82em;font-size:12px}
+  .result-emblem{font-size:1.06rem}
+  .results{top:53%}
+  .results>strong{font-size:4rem}
+  .receipt{margin-top:.79rem;font-size:1.31rem}
+  .trip{margin-top:.6rem}
+  .trip button,.rewards button{font-size:12px;min-height:34px}
+  .results .cta{margin-top:.88rem}
+  .results:has(.souvenirs)>strong{font-size:3.23rem}
+  .rewards{font-size:1rem;margin-top:.52rem}
+  .board-btn{--orb:55px}
+  .powers{gap:.51rem}
+  .news{top:17%}
+  .guide{bottom:8%;font-size:13px}
+  .panel{max-height:91vh}
+  .panel.settings{padding-block:1.51rem 1rem}
+  .settings .row,.slide{min-height:39px}
+}
+@media(max-width:439px){
+  .me:has(+.tools .money b[data-long]) em{display:none}
+}
+/* Let thumbs hit the controls without scaling the whole interface. */
+[data-controls=touch] .round:after{
+  content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;
+  width:max(100%,42px);height:max(100%,42px);border-radius:50%
+}
+[data-controls=touch] .board-btn{
+  min-width:56px;min-height:55px;touch-action:none;
+  left:calc(var(--left) + .33rem);bottom:calc(var(--bottom) + 1.04rem)
+}
+[data-controls=touch] .run-bar .round{min-width:40px;min-height:40px}
+[data-controls=touch] .shield{min-width:3.32em;font-size:max(1rem,13px)}
+[data-controls=touch] .guide{bottom:max(9%,calc(var(--bottom) + .95rem));font-size:max(1.08rem,14px)}
+[data-controls=touch] .curtain{padding-block:env(safe-area-inset-top) env(safe-area-inset-bottom);grid-template-rows:minmax(0,1fr)}
+[data-controls=touch] .panel{max-height:calc(100% - 2.15rem)}
+[data-controls=touch] .panel.help .round{width:max(2.45rem,30px);height:max(2.45rem,30px)}
+@media(max-aspect-ratio:1/1){
+  [data-controls=touch] .guide{bottom:max(10%,calc(var(--bottom) + 6.41rem))}
+  [data-controls=touch] .help{padding-block:1.62rem}
+}
+/* Tighten the pictograms, not the text, on short screens. */
+@media(max-height:670px){
+  .help .catalog{gap:.17rem;margin-top:.78rem;padding-top:.78rem}
+  .help .catalog .art{font-size:1.65em}
+}
+@media(max-aspect-ratio:1/1) and (max-height:620px){
+  [data-controls=touch] .panel.help{padding-block:1.17rem}
+  .help h2{margin-bottom:.97rem;font-size:1.72rem}
+  .help .instructions{gap:.18rem}
+}
+@media(min-aspect-ratio:13/10) and (max-height:580px) and (min-width:568px){
+  [data-controls=touch] .guide{
+    left:calc(var(--left) + max(72px,5.66rem));translate:none;
+    bottom:calc(var(--bottom) + 1.34rem)
+  }
+  .curtain .panel.help{
+    width:min(66rem,calc(100vw - var(--left) - var(--right) - 1rem));padding:1.33rem 1.65rem;
+    display:grid;grid-template-columns:.95fr 1.05fr;gap:.88rem 1.6rem;align-items:start;
+    font-size:max(1rem,14px)
+  }
+  .panel.help h2{grid-column:1/-1;margin:0}
+  .help .instructions{gap:.25rem}
+  .help .instructions>div{min-height:1.78em}
+  .help .catalog{margin:0;padding:0 0 0 1rem;border:0;border-left:2px dashed var(--line)}
+  .help .catalog .art{font-size:clamp(1.42em,10dvh - 1.1rem,1.83em)}
+}
+@media(min-aspect-ratio:13/10) and (max-height:425px){
+  .news{top:calc(var(--top) + var(--control) + 1.6rem)}
+  .news .district{font-size:1.37em;padding:.47em .88em}
+  .results{
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:.48rem;
+    top:calc(50% + var(--control)*.61);width:min(49vw,36rem);translate:-50% -50%
+  }
+  .results>strong,.results:has(.souvenirs)>strong{font-size:3.1rem;margin:0}
+  .results .result-emblem{font-size:1.02rem}
+  .results :is(.feats,.receipt,.trip,.souvenirs,.rewards){margin:0;width:100%;row-gap:.03em}
+  .results .feats{line-height:1.24;column-gap:.88em}
+  .results .receipt{font-size:1.25rem}
+  .results :is(.trip,.souvenirs,.rewards) button{min-height:34px;padding:.32em .81em}
+  .results .cta,.results .souvenirs+.cta{margin-top:.18rem}
+}
+@media(min-aspect-ratio:13/10) and (max-height:348px){
+  .results{gap:.25rem .64rem}
+  .results :is(.trip,.souvenirs,.rewards) button{min-height:30px}
+  .results .cta{min-height:36px}
+}
+@media(prefers-reduced-motion:reduce){
+  #ui *,#ui *:before,#ui *:after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  #ui :is(.rollsign,.extra span,.stub){animation:none!important}
+}

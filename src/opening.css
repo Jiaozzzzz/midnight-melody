@@ -1,0 +1,141 @@
+@import '@fontsource/cormorant-garamond/latin-400-italic.css';
+
+:root{
+  --hk-sans:"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif;
+  --hk-serif:"Cormorant Garamond","Songti SC","Noto Serif SC","STSong","SimSun",serif;
+  --hk-ink:#30201c;--hk-paper:#f3ece4;--hk-white:#f9f3eb;
+  --hk-clay:#984d3f;--hk-hairline:#67463738;
+  --hk-glass:#171615dc;--hk-trim:#fff5e433;--hk-light:#ffd5b4;
+  --hk-ease:cubic-bezier(.2,.75,.25,1);
+}
+html,body{margin:0;overflow:hidden;height:100%;background:var(--hk-paper)}
+[hidden]{display:none!important}
+#boot,#opening{
+  position:fixed;inset:0;display:grid;place-items:center;z-index:30;
+  text-align:center;overflow:hidden;isolation:isolate;user-select:none;-webkit-user-select:none;
+  font:400 14px/1.3 var(--hk-sans);touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+#boot{
+  --buttons:clamp(102px,15svh,160px);
+  color:var(--hk-ink);background:#f3ece4fe;color-scheme:light;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+#boot .cover{display:grid;justify-items:center}
+#boot .timing{
+  position:absolute;bottom:max(12px,env(safe-area-inset-bottom));pointer-events:none;
+  white-space:pre-line;color:#715950;font:400 12px/1.65 var(--hk-sans);font-variant-numeric:tabular-nums;
+}
+@media(max-height:400px){#boot .timing{bottom:4px;font-size:10px;line-height:1.25}}
+#boot.depart{opacity:0;pointer-events:none;transition:opacity .32s var(--hk-ease)}
+#boot.depart :is(.cover,.timing){opacity:0;transition:opacity .09s ease-out}
+#boot h1{
+  font:italic 400 clamp(46px,min(7.8svh,6.1vw),112px)/1.12 var(--hk-serif);
+  letter-spacing:-.04em;word-spacing:.04em;white-space:nowrap;
+  margin:0 0 clamp(9px,.9vw,15px);
+}
+#boot p{font:400 clamp(10px,.8vw,16px)/1.5 var(--hk-sans);margin:0;letter-spacing:.16em;text-transform:uppercase}
+#boot p span{padding-inline:1.15em}
+#boot .entry{height:var(--buttons);position:relative;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+#boot .progress{position:absolute;bottom:48%;width:clamp(98px,9vw,145px);height:2px;overflow:hidden;background:#dfcec2;transition:opacity .2s}
+#boot .progress:before{content:"";display:block;height:100%;transform-origin:left;transform:scaleX(var(--ready,0));background:#935c47;transition:transform .22s var(--hk-ease)}
+#boot .progress:not([style]):before{animation:waiting 1.65s ease-in-out infinite}
+#boot[aria-busy=true] .progress[style]:after{
+  content:"";position:absolute;inset:0;background:linear-gradient(to right,transparent,#fff9e889,transparent);
+  transform-origin:left;animation:waiting 1.7s ease-in-out infinite;
+}
+@keyframes waiting{from{transform:translateX(-35%) scaleX(.35)}to{transform:translateX(100%) scaleX(.35)}}
+#boot[aria-busy=false] .progress{opacity:0}
+#boot button,#opening button{
+  appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  border-radius:100px;border:none;padding:0 1.82em;min-height:46px;cursor:pointer;touch-action:manipulation;
+  font:500 clamp(14px,1vw,19px)/1.25 var(--hk-sans);letter-spacing:.09em;
+  color:var(--hk-white);background:var(--hk-ink);position:relative;
+  transition:transform .38s var(--hk-ease),background-color .35s,color .35s;filter:none;translate:none;scale:none;
+}
+#boot .begin{min-width:128px;isolation:isolate;overflow:hidden;animation:appear .36s .12s ease both}
+#boot .begin:before{content:"";position:absolute;inset:-70% -10%;background:var(--hk-clay);border-radius:50%;transform:translateY(82%);transition:transform .52s var(--hk-ease);z-index:-1}
+#boot .begin svg{width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:1.35;transition:transform .45s var(--hk-ease)}
+#boot .begin:is(:hover,:focus-visible):before{transform:translateY(0)}
+#boot .begin:is(:hover,:focus-visible) svg{transform:translate(2px,2px)}
+#boot .note{min-height:44px;display:grid;place-items:center;color:#715950;font-size:clamp(12px,.84vw,17px);letter-spacing:.11em}
+#boot .note button{color:inherit;background:transparent;font-size:inherit;min-height:44px;padding:0 12px;text-decoration:underline;text-underline-offset:6px;text-decoration-color:#71595066}
+#boot .note button:hover{text-decoration-color:currentColor}
+#boot button:active,#opening button:active{transform:scale(.96)}
+#boot button:focus-visible,#opening button:focus-visible{outline:2px solid #ab705d;outline-offset:4px}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+#boot .eyes{
+  --eye-width:clamp(49px,4.53vw,88px);position:relative;margin-bottom:clamp(14px,2.4svh,32px);
+  width:var(--eye-width);height:calc(var(--eye-width) * .75);transform-origin:50% 100%;
+  pointer-events:none;visibility:hidden;
+}
+#boot.ready .eyes{visibility:visible;animation:blink-in .8s .18s both}
+@keyframes blink-in{0%{transform:scale(0)}50%{transform:scale(1.11)}73%{transform:scale(.975)}100%{transform:scale(1)}}
+#boot .eyes i{
+  width:47%;height:85%;left:1%;top:4%;position:absolute;overflow:hidden;
+  border-radius:50%;background:#fff;border:1.6px solid #100d0c;transform:rotate(17deg);box-sizing:border-box;
+}
+#boot .eyes i+i{left:41%;width:59%;height:100%;top:0}
+#boot .eyes i:before,#boot .eyes i:after{
+  content:"";position:absolute;inset:17%;border-radius:50%;background:radial-gradient(circle at 92% 46%,white 0 16%,black 18%);
+  translate:var(--ex,1px) var(--ey,0);transition:scale .3s var(--hk-ease),translate .24s var(--hk-ease);
+}
+#boot .eyes i:after{inset:18% 10%;scale:0;border-radius:0;background:#f55332;clip-path:polygon(50% 95%,9% 52%,3% 34%,7% 17%,22% 8%,35% 9%,50% 22%,65% 9%,78% 8%,93% 17%,97% 34%,91% 52%);transition:scale .35s cubic-bezier(.2,1.65,.35,1)}
+#boot .cover:has(.begin:is(:hover,:focus-visible)) i:before{scale:0}
+#boot .cover:has(.begin:is(:hover,:focus-visible)) i:after{scale:1}
+/* A one-code-value veil keeps the first decoded picture, parked city and
+   menu in the compositor. Fully opaque occlusion let Chrome evict them
+   and synchronously rasterise new surfaces at the two cuts. */
+#opening{z-index:10;color:var(--hk-white);pointer-events:auto;background:#131219fe;will-change:opacity}
+#opening .projection{
+  position:relative;width:min(100vw,56.25vh);height:min(100vh,177.77778vw);
+  /* Establish the scaled video path while buffering. Switching from
+     pixel-aligned playback to sampling at 48 s cost a cold GPU pass. */
+  pointer-events:none;will-change:transform;transform:translateZ(0) scale(1.001);
+}
+@supports (height:100dvh){#opening .projection{width:min(100vw,56.25dvh);height:min(100dvh,177.77778vw)}}
+#opening video{display:block;width:100%;height:100%;object-fit:contain;pointer-events:none}
+/* Feather the moving edge with a pre-painted strip, never a dynamic
+   video mask or a canvas readback. Only opacity changes on the GPU. */
+#opening .projection:after{
+  content:"";position:absolute;inset:-1px;opacity:.004;will-change:opacity;
+  background:linear-gradient(90deg,#131219 0%,transparent 17%,transparent 83%,#131219 100%);
+}
+@media(max-aspect-ratio:9/16){
+  #opening .projection:after{background:linear-gradient(#131219,transparent 8%,transparent 92%,#131219)}
+}
+#opening.tracking .projection:after{opacity:1;transition:opacity .57s ease-in-out}
+#opening button{background:var(--hk-glass);border:1px solid var(--hk-trim);min-height:44px;font-size:14px;font-weight:400}
+#opening button:is(:hover,:focus-visible){background:var(--hk-paper);color:var(--hk-ink)}
+#opening .film-controls{
+  position:absolute;top:max(env(safe-area-inset-top),3.4vh);left:max(18px,env(safe-area-inset-left),2.8vw);
+  right:max(18px,env(safe-area-inset-right),2.8vw);display:flex;justify-content:space-between;pointer-events:none;
+}
+#opening .volume{width:44px;height:44px;padding:11px}
+#opening .volume svg{stroke:currentColor;stroke-width:1.5;fill:none;stroke-linejoin:round;stroke-linecap:round}
+#opening .volume[aria-pressed=true] .silence,#opening .volume[aria-pressed=false] .waves{display:none}
+#opening .film-message{position:absolute;bottom:max(12%,env(safe-area-inset-bottom));display:grid;justify-items:center;gap:12px}
+#opening .film-message span:not(:empty){padding:7px 15px;background:var(--hk-glass);border-radius:40px}
+#opening .opening-skip{padding:0 18px;min-width:88px}
+#opening .opening-skip:after{content:"";width:7px;height:7px;rotate:45deg;border:solid currentColor;border-width:1px 1px 0 0}
+#opening .film-controls button{pointer-events:auto}
+#opening.landing .film-controls{opacity:0;transition:opacity .2s}
+#opening.interrupted,#opening.interrupted .film-controls{opacity:1!important}
+#opening.depart{pointer-events:none;opacity:0;transition:opacity .34s var(--hk-ease)}
+#ui[inert]{opacity:.012;will-change:opacity}
+#ui[inert] *,#ui[inert] *:before,#ui[inert] *:after{animation-play-state:paused!important}
+#ui.arrive{will-change:opacity;transition:opacity .52s var(--hk-ease)}
+@media(max-width:740px){
+  #boot h1{font-size:clamp(34px,11.3vw,70px)}
+  #boot p{font-size:10px;letter-spacing:.13em}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #boot{--buttons:89px}
+  #boot h1{font-size:clamp(24px,7.8svh,36px);margin-bottom:6px}
+  #boot .eyes{--eye-width:36px;margin-bottom:10px}
+  #boot .note{min-height:33px;font-size:11px}
+  #boot .begin{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+  #boot,#boot *,#boot *:before,#boot *:after{animation:none!important;transition:none!important}
+}

@@ -1,0 +1,51 @@
+/* The print area is undimmed; only the surround is smoked. */
+#ui[data-page=photo]:before{display:none}
+.finder{
+  position:absolute;left:50%;top:50%;translate:-50% -50%;
+  height:var(--photo-height);aspect-ratio:4/5;
+  box-shadow:0 0 0 .085rem #fffcf0bd,0 0 0 110vmax #181414e8,0 .92rem 3rem #0d03276b
+}
+.finder i{position:absolute;inset:0;opacity:0;background:#fff}
+.finder-top,.shutter{
+  --bar:calc(25% - var(--photo-height)*.25);
+  position:absolute;translate:0 -50%;
+  display:flex;align-items:center;justify-content:space-between
+}
+.finder-top{top:max(var(--bar),calc(env(safe-area-inset-top) + 1.68rem))}
+.finder-top .toMenu{min-height:2.78rem}
+.stocks{
+  display:flex;background:var(--glass);border-radius:4rem;padding:.2em;
+  position:absolute;left:50%;translate:-50% 0;
+  border:1px solid var(--hk-trim)
+}
+.stocks button{height:2.26em;padding:0 1.2em;border-radius:5em;letter-spacing:.04em;font-weight:500}
+.stocks button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
+.shutter{
+  top:min(calc(100% - var(--bar)),calc(100% - env(safe-area-inset-bottom) - 2.1rem));
+  width:min(24.5rem,94vw);left:50%;translate:-50% -50%
+}
+.shutter .turn{min-height:2.72rem}
+.shutter .i-heart{color:#ffc0cf;fill:#fc6792}
+.shutter [data-do=pose][aria-pressed=true]{color:#4e1733;background:var(--hk-light);text-shadow:none}
+.shutter [data-do=pose][aria-pressed=true] .i-heart{color:#d53b74}
+.snap{
+  background:var(--hk-paper);color:var(--ink);
+  font-size:1rem;min-height:var(--control);padding:0 1.51em;gap:.62em;border-radius:4em
+}
+.snap:hover{background:var(--hk-light)}
+.snap:disabled{opacity:.73}
+.turn[data-do=photo]{min-height:var(--control)}
+@media(max-width:455px){
+  .snap{font-size:1.05rem;gap:.34em;padding-inline:.95em}
+  .finder-top .toMenu{padding-inline:.75rem;min-width:0;font-size:.95rem}
+  .stocks button{padding-inline:.84em}
+  .shutter{width:91vw}
+}
+[data-controls=touch] :is(.finder-top,.shutter) button{min-height:40px}
+@media(min-aspect-ratio:13/10) and (max-height:580px) and (min-width:568px){
+  /* Keep the shutter clear of both the print and the home indicator. */
+  [data-controls=touch] .shutter{
+    top:50%;left:auto;right:calc(25% - var(--photo-height)*.2 + var(--right)*.5);
+    translate:50% -50%;width:max-content;flex-direction:column;gap:1.26rem
+  }
+}

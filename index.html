@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#f3ece4" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <title>霓虹夜跑 · Midnight Melody</title>
+  <meta name="description" content="跟大王穿过旺角、廟街和维港，在香港的霓虹下跑完一圈 1,800 米的夜路。" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="霓虹夜跑 · Midnight Melody" />
+  <meta property="og:description" content="旺角、廟街、维港。和大王一起跑过香港的夜晚。" />
+  <link rel="icon" type="image/svg+xml" href="/src/assets/monogram.svg" />
+  <link rel="stylesheet" href="/src/opening.css" />
+</head>
+<body>
+  <canvas id="world" inert aria-label="香港夜晚三轨跑酷"></canvas>
+  <div id="ui" inert></div>
+  <section id="opening" aria-label="开场影片" inert>
+    <div class="projection">
+      <video playsinline webkit-playsinline disablepictureinpicture disableremoteplayback
+        preload="auto" controlslist="nodownload nofullscreen noremoteplayback noplaybackrate" tabindex="-1"
+        aria-hidden="true"></video>
+    </div>
+    <div class="film-controls">
+      <button class="volume" type="button" aria-label="关闭声音" aria-pressed="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h3l5-4v12l-5-4H3z"/><path class="waves" d="M14.6 9a4.5 4.5 0 0 1 0 6M17.5 6a8 8 0 0 1 0 12"/><path class="silence" d="m15 10 5 5m0-5-5 5"/></svg>
+      </button>
+    </div>
+    <div class="film-message">
+      <span role="status"></span>
+      <button type="button" class="resume" hidden>继续播放</button>
+    </div>
+  </section>
+  <main id="boot" aria-busy="true">
+    <div class="cover">
+      <div class="eyes" aria-hidden="true">
+        <i></i><i></i>
+      </div>
+      <h1>Midnight Melody</h1>
+      <p>Hong Kong <span>·</span> 霓虹夜跑</p>
+      <div class="entry">
+        <div class="progress" role="progressbar" aria-label="加载游戏和影片" aria-valuemin="0" aria-valuemax="100"></div>
+        <button type="button" class="begin" hidden><span>开始</span>
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M4 13h9V4"/></svg>
+        </button>
+        <div class="note" role="status"></div>
+      </div>
+    </div>
+    <noscript>请启用 JavaScript 进行游戏。</noscript>
+  </main>
+  <script type="module" src="/src/entry.ts"></script>
+</body>
+</html>
